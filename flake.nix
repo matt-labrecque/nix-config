@@ -25,6 +25,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Sliding, tiling window manager for macOS (Mac only)
+    paneru = {
+      url = "github:karinushka/paneru";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Stable nixpkgs for Homelab
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
