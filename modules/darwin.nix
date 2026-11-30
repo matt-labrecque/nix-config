@@ -6,7 +6,6 @@
   inputs,
   username,
   homeDirectory,
-  configDir,
   ...
 }:
 {
@@ -24,12 +23,10 @@
   # Home Manager takes home.username and home.homeDirectory from this user
   users.users.${username}.home = homeDirectory;
 
-  home-manager.extraSpecialArgs = { inherit configDir; };
   home-manager.users.${username}.imports = [
     ./home-manager/home.nix
     ./home-manager/shell.nix
     ./home-manager/neovim.nix
-    # Mac only
     ./home-manager/git.nix
     ./home-manager/ghostty.nix
     ./home-manager/nix-init.nix
@@ -43,16 +40,11 @@
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  # Sliding, tiling window manager, run as a launchd agent. After the first
-  # switch, grant Accessibility in System Settings, then restart it with
-  # `launchctl start com.github.karinushka.paneru`. Logs: /tmp/paneru*.log
-  # Workspaces are Paneru virtual rows inside a single native Space: delete
-  # the extra Desktops in Mission Control by hand, since macOS cannot disable
-  # Spaces and the Space list is not declaratively manageable.
+  # Paneru is run as a launchd agent
+  # Restart using `launchctl start com.github.karinushka.paneru`
   services.paneru = {
     enable = true;
     settings = {
-
       padding = {
         top = 0;
         bottom = 0;
@@ -64,15 +56,6 @@
         horizontal_padding = 4;
         vertical_padding = 4;
       };
-
-      #    decorations.active.border = {
-      #      enabled = true;
-      #      color = "#89b4fa";
-      #      color_night = "#cba6f7";  # used in Dark Mode
-      #      width = 2.0;
-      #      radius = "auto";          # or a number, e.g. 12.0
-      #			};
-
       options = {
         preset_column_widths = [
           0.25
@@ -104,10 +87,10 @@
         ];
         window_virtualmove_north = "alt + shift - k";
         window_virtualmove_south = "alt + shift - j";
-        window_virtualnum_1 = "cmd - 1";
-        window_virtualnum_2 = "cmd - 2";
-        window_virtualnum_3 = "cmd - 3";
-        window_virtualnum_4 = "cmd - 4";
+        window_virtualnum_1 = "cmd + shift - 1";
+        window_virtualnum_2 = "cmd + shift - 2";
+        window_virtualnum_3 = "cmd + shift - 3";
+        window_virtualnum_4 = "cmd + shift - 4";
         window_virtualmovenum_1 = "alt + shift - 1";
         window_virtualmovenum_2 = "alt + shift - 2";
         window_virtualmovenum_3 = "alt + shift - 3";
@@ -158,7 +141,6 @@
       "balenaetcher"
       "claude"
       "element"
-      "ghostty"
       "gimp"
       "helium-browser"
       "musicbrainz-picard"

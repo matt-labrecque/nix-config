@@ -1,11 +1,12 @@
-# System settings common to nix-darwin and NixOS. darwin.nix and server.nix
-# import the Home Manager and agenix modules and set home-manager.users.
+# Nix daemon and Home Manager settings. darwin.nix imports the Home Manager
+# and agenix modules and sets home-manager.users.
 {
   self,
   inputs,
   machine,
   username,
   homeDirectory,
+  configDir,
   ...
 }:
 {
@@ -26,7 +27,6 @@
 
   programs.zsh.enable = true;
 
-  # Home Manager runs as a system module on every machine
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
@@ -41,6 +41,7 @@
         machine
         username
         homeDirectory
+        configDir
         ;
     };
     # age.* options for user-level secrets

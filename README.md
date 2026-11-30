@@ -1,8 +1,7 @@
-# Nix Configurations
+# Nix Configuration
 
-This monorepo serves as the single point of entry for my Nix configurations for
-both my homelab, macbook, and thinkpad. The homelab is pinned to Nix26.05-stable while the
-laptop is pinned to nixpkgs-unstable.
+nix-darwin and Home Manager configuration for my MacBook Air, pinned to
+nixpkgs-unstable.
 
 ## Templates
 

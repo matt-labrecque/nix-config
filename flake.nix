@@ -1,8 +1,7 @@
 {
-  description = "Matt Labrecque's Monorepo for Nix Configurations'";
+  description = "Matt Labrecque's nix-darwin configuration for his MacBook";
 
   inputs = {
-    # Unstable nixpkgs for Mac/Development
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     nix-darwin = {
@@ -25,20 +24,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Sliding, tiling window manager for macOS (Mac only)
+    # Sliding, tiling window manager for macOS
     paneru = {
       url = "github:karinushka/paneru";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Stable nixpkgs for Homelab
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
-
   };
 
   outputs =
@@ -46,7 +36,6 @@
       self,
       nixpkgs,
       nix-darwin,
-      nixpkgs-stable,
       ...
     }:
     {
@@ -72,32 +61,12 @@
         };
       };
 
-      nixosConfigurations = {
-        homelab = nixpkgs-stable.lib.nixosSystem {
-          specialArgs = {
-            inherit self inputs;
-            machine = "homelab";
-            username = "mlabrecque";
-            homeDirectory = "/home/mlabrecque";
-          };
-          modules = [
-            ./modules/server.nix
-            ./machines/homelab.nix
-          ];
-        };
-      };
-
       formatter = {
         aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
-        x86_64-linux = nixpkgs-stable.legacyPackages.x86_64-linux.nixfmt-tree;
       };
 
-      checks = {
-        aarch64-darwin = {
-          macbook-air = self.darwinConfigurations.macbook-air.config.system.build.toplevel;
-        };
-        x86_64-linux.homelab = self.nixosConfigurations.homelab.config.system.build.toplevel;
-      };
+      checks.aarch64-darwin.macbook-air =
+        self.darwinConfigurations.macbook-air.config.system.build.toplevel;
 
       # Per-project dev shells; scaffold with `nix-init <lang>` (modules/home-manager/nix-init.nix)
       templates = {

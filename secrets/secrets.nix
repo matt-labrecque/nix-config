@@ -1,8 +1,7 @@
 # agenix recipients. Not imported by the flake; read by the `agenix` CLI.
 # Add a secret:  cd secrets && agenix -e <name>.age
-# Then declare it on a machine with `age.secrets.<name>.file = ../secrets/<name>.age;`.
-# Machines decrypt with their SSH host key, so add each host's
-# /etc/ssh/ssh_host_ed25519_key.pub below and to the secret's publicKeys.
+# Then declare it with `age.secrets.<name>.file = ../secrets/<name>.age;`.
+# Home Manager decrypts with ~/.ssh/id_ed25519 (modules/home-manager/git.nix).
 
 # TODO: Write secrets for github, etc.
 let
