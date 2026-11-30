@@ -28,7 +28,6 @@
     ./home-manager/shell.nix
     ./home-manager/neovim.nix
     ./home-manager/git.nix
-    ./home-manager/ghostty.nix
     ./home-manager/nix-init.nix
     ./home-manager/omp.nix
   ];
