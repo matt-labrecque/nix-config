@@ -6,6 +6,31 @@
   pkgs,
   ...
 }:
+let
+  # Podman Quadlet LSP, not packaged in nixpkgs; upstream ships its deps
+  # vendored, so no vendorHash fetch is needed.
+  quadlet-lsp = pkgs.buildGoModule {
+    pname = "quadlet-lsp";
+    version = "0.8.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "onlyati";
+      repo = "quadlet-lsp";
+      rev = "v0.8.1";
+      hash = "sha256-+C5igLRjA/syVu4oZWQE35XhSjFkh0MonQdKxyVnvO8=";
+    };
+    vendorHash = null;
+    ldflags = [
+      "-s"
+      "-w"
+      "-X github.com/onlyati/quadlet-lsp/internal/data.ProgramVersion=0.8.1"
+    ];
+    meta = {
+      description = "Language server for Podman Quadlet files";
+      homepage = "https://github.com/onlyati/quadlet-lsp";
+      license = pkgs.lib.licenses.gpl3;
+    };
+  };
+in
 {
   programs.neovim = {
     enable = true;
@@ -17,6 +42,7 @@
       git
       tree-sitter
       websocat
+      quadlet-lsp
     ];
   };
 

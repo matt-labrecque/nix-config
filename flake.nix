@@ -70,10 +70,6 @@
 
       # Per-project dev shells; scaffold with `nix-init <lang>` (modules/home-manager/nix-init.nix)
       templates = {
-        rust = {
-          path = ./templates/rust;
-          description = "Rust toolchain from rust-toolchain.toml via rust-overlay";
-        };
         python = {
           path = ./templates/python;
           description = "Python with uv managing dependencies, Ruff is also installed for LSP";
@@ -98,10 +94,13 @@
           path = ./templates/c;
           description = "GCC for compiling and running C/C++ programs";
         };
-
         zig = {
           path = ./templates/zig;
           description = "Zig from Nix unstable";
+        };
+        fortran = {
+          path = ./templates/fortran;
+          description = "GNU Fortran";
         };
       };
     };

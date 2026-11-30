@@ -41,74 +41,74 @@
 
   # Paneru is run as a launchd agent
   # Restart using `launchctl start com.github.karinushka.paneru`
-  services.paneru = {
-    enable = true;
-    settings = {
-      padding = {
-        top = 0;
-        bottom = 0;
-        left = 0;
-        right = 0;
-      };
-      windows.all = {
-        title = ".*";
-        horizontal_padding = 4;
-        vertical_padding = 4;
-      };
-      options = {
-        preset_column_widths = [
-          0.25
-          0.5
-          0.75
-        ];
-        animation_speed = 16;
-        # Moving south past the last row creates a new one; empty rows vanish
-        create_virtual_workspace_automatically = true;
-        reap_empty_workspaces = true;
-      };
-      bindings = {
-        window_focus_west = [
-          "cmd - h"
-          "cmd - leftarrow"
-        ];
-        window_focus_east = [
-          "cmd - l"
-          "cmd - rightarrow"
-        ];
-        # Focus within a stack first, then switch virtual workspace rows
-        window_virtualfocus_north = [
-          "cmd - k"
-          "cmd - uparrow"
-        ];
-        window_virtualfocus_south = [
-          "cmd - j"
-          "cmd - downarrow"
-        ];
-        window_virtualmove_north = "alt + shift - k";
-        window_virtualmove_south = "alt + shift - j";
-        window_virtualnum_1 = "cmd + shift - 1";
-        window_virtualnum_2 = "cmd + shift - 2";
-        window_virtualnum_3 = "cmd + shift - 3";
-        window_virtualnum_4 = "cmd + shift - 4";
-        window_virtualmovenum_1 = "alt + shift - 1";
-        window_virtualmovenum_2 = "alt + shift - 2";
-        window_virtualmovenum_3 = "alt + shift - 3";
-        window_virtualmovenum_4 = "alt + shift - 4";
-        window_swap_west = [
-          "alt + shift - h"
-          "alt + shift - leftarrow"
-        ];
-        window_swap_east = [
-          "alt + shift - l"
-          "alt + shift - rightarrow"
-        ];
-        window_center = "alt - c";
-        window_resize = "alt - r";
-        window_fullwidth = "alt - f";
-        quit = "ctrl + alt - q";
-      };
-    };
-  };
+  #  services.paneru = {
+  #    enable = true;
+  #    settings = {
+  #      padding = {
+  #        top = 0;
+  #        bottom = 0;
+  #        left = 0;
+  #        right = 0;
+  #      };
+  #      windows.all = {
+  #        title = ".*";
+  #        horizontal_padding = 4;
+  #        vertical_padding = 4;
+  #      };
+  #      options = {
+  #        preset_column_widths = [
+  #          0.25
+  #          0.5
+  #          0.75
+  #        ];
+  #        animation_speed = 16;
+  #        # Moving south past the last row creates a new one; empty rows vanish
+  #        create_virtual_workspace_automatically = true;
+  #        reap_empty_workspaces = true;
+  #      };
+  #      bindings = {
+  #        window_focus_west = [
+  #          "cmd - h"
+  #          "cmd - leftarrow"
+  #        ];
+  #        window_focus_east = [
+  #          "cmd - l"
+  #          "cmd - rightarrow"
+  #        ];
+  #        # Focus within a stack first, then switch virtual workspace rows
+  #        window_virtualfocus_north = [
+  #          "cmd - k"
+  #          "cmd - uparrow"
+  #        ];
+  #        window_virtualfocus_south = [
+  #          "cmd - j"
+  #          "cmd - downarrow"
+  #        ];
+  #        window_virtualmove_north = "alt + shift - k";
+  #        window_virtualmove_south = "alt + shift - j";
+  #        window_virtualnum_1 = "cmd + shift - 1";
+  #        window_virtualnum_2 = "cmd + shift - 2";
+  #        window_virtualnum_3 = "cmd + shift - 3";
+  #        window_virtualnum_4 = "cmd + shift - 4";
+  #        window_virtualmovenum_1 = "alt + shift - 1";
+  #        window_virtualmovenum_2 = "alt + shift - 2";
+  #        window_virtualmovenum_3 = "alt + shift - 3";
+  #        window_virtualmovenum_4 = "alt + shift - 4";
+  #        window_swap_west = [
+  #          "alt + shift - h"
+  #          "alt + shift - leftarrow"
+  #        ];
+  #        window_swap_east = [
+  #          "alt + shift - l"
+  #          "alt + shift - rightarrow"
+  #        ];
+  #        window_center = "alt - c";
+  #        window_resize = "alt - r";
+  #        window_fullwidth = "alt - f";
+  #        quit = "ctrl + alt - q";
+  #      };
+  #    };
+  #  };
 
   system.defaults = {
     # Disable Press and Hold so keyboard navigation works
@@ -138,11 +138,11 @@
     casks = [
       "anki"
       "balenaetcher"
-      "claude"
       "element"
       "gimp"
       "helium-browser"
       "musicbrainz-picard"
+      "orion"
       "prismlauncher"
       "protonvpn"
       "proton-mail-bridge"

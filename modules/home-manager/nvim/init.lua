@@ -78,6 +78,33 @@ vim.keymap.set('n', '<leader>fr', '<cmd>Pick resume<cr>',    { desc = 'Resume la
 vim.keymap.set('n', '<leader>e', function() MiniFiles.open(vim.api.nvim_buf_get_name(0)) end, { desc = 'Explorer (current file)' })
 vim.keymap.set('n', '<leader>E', function() MiniFiles.open(vim.uv.cwd()) end, { desc = 'Explorer (cwd)' })
 
+-- Podman Quadlet units. Only the extension map is overridden: Neovim's own
+-- /etc/containers/systemd patterns match first and keep filetype=systemd.
+vim.filetype.add({
+  extension = {
+    artifact = 'quadlet',
+    build = 'quadlet',
+    container = 'quadlet',
+    image = 'quadlet',
+    kube = 'quadlet',
+    network = 'quadlet',
+    pod = 'quadlet',
+    volume = 'quadlet',
+  },
+})
+
+-- quadlet-lsp comes from neovim.nix, so it is on PATH outside dev shells too.
+if vim.fn.executable('quadlet-lsp') == 1 then
+  vim.lsp.config('quadlet_lsp', {
+    cmd = { 'quadlet-lsp' },
+    filetypes = { 'quadlet' },
+    root_dir = function(bufnr, on_dir)
+      on_dir(vim.fs.root(bufnr, { '.quadletrc.json', '.git' }) or vim.uv.cwd())
+    end,
+  })
+  vim.lsp.enable('quadlet_lsp')
+end
+
 -- Nix Shell Specific for LSP activation
 if vim.env.IN_NIX_SHELL ~= nil or vim.fn.executable('nix') == 0 then
   if vim.fn.executable('gopls') == 1 then
